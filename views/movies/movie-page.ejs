@@ -1,0 +1,127 @@
+<%- include('../partials/header') %>
+
+<main class="container my-5 movie-detail-main">
+  <div class="row h-100 align-items-center">
+    <% if (movie) { %>
+    <div class="col-md-4">
+      <img
+        src="/<%= movie.posterUrl %>"
+        alt="<%= movie.title %>"
+        class="img-fluid rounded movie-detail-poster"
+      />
+    </div>
+    <div class="col-md-8">
+      <div class="movie-detail-content d-flex flex-column h-100">
+        <div>
+          <h1 class="movie-detail-title"><%= movie.title %></h1>
+
+          <div class="d-flex align-items-center mb-3">
+            <div class="star-rating me-2">
+              <% for(let i = 1; i <= 5; i++) { %> <% if (i <=
+              movie.averageRating) { %>
+              <i class="bi bi-star-fill"></i>
+              <% } else if (i - 0.5 <= movie.averageRating) { %>
+              <i class="bi bi-star-half"></i>
+              <% } else { %>
+              <i class="bi bi-star"></i>
+              <% } %> <% } %>
+            </div>
+            <span class="text-muted"
+              >(<%= movie.averageRating.toFixed(1) %> based on <%=
+              movie.ratingCount %> reviews)</span
+            >
+          </div>
+
+          <p class="movie-detail-description scrollable-description">
+            <%= movie.description %>
+          </p>
+        </div>
+
+        <div class="movie-detail-footer mt-auto">
+          <% if (user && user.role === 'admin') { %>
+          <div class="movie-detail-actions mb-4">
+            <a href="/edit/<%= movie._id %>" class="btn btn-light me-2"
+              ><i class="bi bi-pencil-fill"></i> Edit</a
+            >
+            <form
+              action="/delete/<%= movie._id %>"
+              method="POST"
+              class="d-inline"
+            >
+              <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash-fill"></i> Delete
+              </button>
+            </form>
+          </div>
+          <% } %>
+          <a href="/" class="btn btn-outline-secondary"
+            ><i class="bi bi-arrow-left"></i> Back to Home</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-md-8 offset-md-4">
+      <hr class="my-4" />
+      <h3>Reviews & Ratings</h3>
+
+      <% if (user) { %>
+      <div class="review-form-container">
+        <form action="/movie/<%= movie._id %>/rate" method="POST" class="mb-4">
+          <h5>Your Rating:</h5>
+          <div class="rating-stars">
+            <% for(let i = 5; i >= 1; i--) { %> <input type="radio" id="star<%=
+            i %>" name="score" value="<%= i %>" <%= userRating === i ? 'checked'
+            : '' %>>
+            <label for="star<%= i %>" title="<%= i %> stars"
+              ><i class="bi bi-star-fill"></i
+            ></label>
+            <% } %>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm mt-2">
+            Submit Rating
+          </button>
+        </form>
+        <form action="/movie/<%= movie._id %>/comment" method="POST">
+          <div class="mb-3">
+            <label for="comment" class="form-label">Leave a comment:</label>
+            <textarea
+              class="form-control"
+              id="comment"
+              name="text"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary">Post Comment</button>
+        </form>
+      </div>
+      <% } else { %>
+      <div class="alert alert-secondary">
+        <a href="/login">Login</a> to leave a review or rating.
+      </div>
+      <% } %>
+
+      <div class="comments-list mt-4">
+        <% if (comments.length > 0) { %> <% comments.forEach(comment => { %>
+        <div class="comment">
+          <p class="comment-text">"<%= comment.text %>"</p>
+          <small class="comment-meta"
+            >by <strong><%= comment.user.username %></strong> on <%=
+            comment.createdAt.toLocaleDateString() %></small
+          >
+        </div>
+        <% }) %> <% } else { %>
+        <p>No comments yet. Be the first to leave one!</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <% } else { %>
+  <div class="text-center">
+    <h2>Movie Not Found</h2>
+  </div>
+  <% } %>
+</main>

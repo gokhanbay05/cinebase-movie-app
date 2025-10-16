@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="form-container">
+        <h2 class="text-center mb-4">Edit "<%= movie.title %>"</h2>
+        <form action="/edit/<%= movie._id %>" method="post">
+          <div class="mb-3">
+            <label for="title" class="form-label">Movie Title</label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              value="<%= movie.title %>"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+              class="form-control"
+              id="description"
+              name="description"
+              rows="5"
+              required
+            >
+<%= movie.description %></textarea
+            >
+          </div>
+          <div class="mb-3">
+            <label for="posterUrl" class="form-label">Poster URL</label>
+            <input
+              type="text"
+              class="form-control"
+              id="posterUrl"
+              name="posterUrl"
+              value="<%= movie.posterUrl %>"
+              required
+            />
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
